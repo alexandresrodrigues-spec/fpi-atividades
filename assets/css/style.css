@@ -1,0 +1,23 @@
+/* assets/css/style.css */
+
+/* Estilos gerais podem ser adicionados aqui */
+
+/* Estilos específicos para impressão */
+@media print {
+    /* Esconde o cabeçalho, rodapé, e o botão de download durante a impressão */
+    body > nav,
+    body > footer,
+    #download-btn,
+   .no-print {
+        display: none!important;
+    }
+
+    /* Garante que o conteúdo do currículo use toda a largura */
+   .curriculo-container {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+}
