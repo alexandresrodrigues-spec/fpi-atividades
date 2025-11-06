@@ -23,10 +23,10 @@ $idade = sanitize_input($_POST['idade'] ?? '');
 $resumo = sanitize_input($_POST['resumo'] ?? '');
 
 // Experiências profissionais (são arrays)
-$cargos = isset($_POST['cargo']) ? $_POST['cargo'] : [];
-$empresas = isset($_POST['empresa']) ? $_POST['empresa'] : [];
-$periodos_exp = isset($_POST['periodo_exp']) ? $_POST['periodo_exp'] : [];
-$descricoes_exp = isset($_POST['descricao_exp']) ? $_POST['descricao_exp'] : [];
+$cargos = is_array($_POST['cargo'] ?? null) ? array_map('sanitize_input', $_POST['cargo']) : [];
+$empresas = is_array($_POST['empresa'] ?? null) ? array_map('sanitize_input', $_POST['empresa']) : [];
+$periodos_exp = is_array($_POST['periodo_exp'] ?? null) ? array_map('sanitize_input', $_POST['periodo_exp']) : [];
+$descricoes_exp = is_array($_POST['descricao_exp'] ?? null) ? array_map('sanitize_input', $_POST['descricao_exp']) : [];
 
 // Inclui o cabeçalho da página
 include 'includes/header.php';
@@ -44,19 +44,19 @@ include 'includes/header.php';
         <div class="card-body">
             <div class="mb-4">
                 <h4 class="border-bottom pb-2">Resumo Profissional</h4>
-                <p><?php echo nl2br($resumo); // nl2br para preservar quebras de linha ?></p>
+                <p><?php echo nl2br($resumo); ?></p>
             </div>
 
-            <?php if (!empty($cargos)): ?>
+            <?php if (count($cargos) > 0): ?>
             <div class="mb-4">
                 <h4 class="border-bottom pb-2">Experiência Profissional</h4>
-                <?php for ($i = 0; $i < count($cargos); $i++): ?>
+                <?php foreach ($cargos as $i => $cargo): ?>
                     <div class="mb-3">
-                        <h5><?php echo sanitize_input($cargos[$i]); ?></h5>
-                        <p class="mb-1"><strong><?php echo sanitize_input($empresas[$i]); ?></strong> | <?php echo sanitize_input($periodos_exp[$i]); ?></p>
-                        <p><?php echo nl2br(sanitize_input($descricoes_exp[$i])); ?></p>
+                        <h5><?php echo $cargo; ?></h5>
+                        <p class="mb-1"><strong><?php echo $empresas[$i] ?? ''; ?></strong> | <?php echo $periodos_exp[$i] ?? ''; ?></p>
+                        <p><?php echo nl2br($descricoes_exp[$i] ?? ''); ?></p>
                     </div>
-                <?php endfor; ?>
+                <?php endforeach; ?>
             </div>
             <?php endif; ?>
 
